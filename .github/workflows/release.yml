@@ -24,7 +24,8 @@ jobs:
       - name: 'snyk monitor'
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk monitor --prune-repeated-subdependencies
+          SNYK_ORG_ID: ${{ vars.SNYK_ORG_ID }}
+        run: snyk monitor --org="$SNYK_ORG_ID" --prune-repeated-subdependencies
       - run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPMJS_PUBLISH_TOKEN }}
