@@ -3,6 +3,6 @@
   "version": "0.1.0",
   "description": "",
   "dependencies": {
-    "@steadybit/failure-lambda": "^0.5.1"
+    "@steadybit/failure-lambda": "^0.6.0"
   }
 }

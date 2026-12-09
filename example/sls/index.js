@@ -1,32 +1,35 @@
 "use strict";
 const failureLambda = require("@steadybit/failure-lambda");
-const AWS = require("aws-sdk");
-const dynamoDb = new AWS.DynamoDB.DocumentClient();
-let response;
+const { DynamoDBClient } = require("@aws-sdk/client-dynamodb");
+const { DynamoDBDocumentClient, PutCommand } = require("@aws-sdk/lib-dynamodb");
+const dynamoDb = DynamoDBDocumentClient.from(new DynamoDBClient());
 
 exports.handler = failureLambda(async (event, context) => {
+  const contents = "Hello failureLambda!";
   try {
-    const contents = "Hello failureLambda!";
-    const ddbParams = {
-      TableName: process.env.FAILURE_INJECTION_TABLE,
-      Item: {
-        id: Date.now(),
-        contents: contents,
-      },
-    };
-    dynamoDb.put(ddbParams, (err) => {
-      if (err) throw err;
-    });
-    response = {
-      statusCode: 200,
-      body: JSON.stringify({
-        message: contents,
+    await dynamoDb.send(
+      new PutCommand({
+        TableName: process.env.FAILURE_INJECTION_TABLE,
+        Item: {
+          id: Date.now(),
+          contents: contents,
+        },
       }),
-    };
+    );
   } catch (err) {
     console.log(err);
-    return err;
+    return {
+      statusCode: 500,
+      body: JSON.stringify({
+        message: err.message,
+      }),
+    };
   }
 
-  return response;
+  return {
+    statusCode: 200,
+    body: JSON.stringify({
+      message: contents,
+    }),
+  };
 });

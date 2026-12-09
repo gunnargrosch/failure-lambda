@@ -31,9 +31,10 @@ export class FailureLambdaExampleStack extends Stack {
       this,
       "failureLambdaFunction",
       {
-        runtime: lambda.Runtime.NODEJS_18_X,
+        runtime: lambda.Runtime.NODEJS_22_X,
         handler: "handler",
         entry: `${__dirname}/resources/index.js`,
+        depsLockFilePath: `${__dirname}/resources/package-lock.json`,
         environment: {
           FAILURE_INJECTION_PARAM: failureLambdaParameter.parameterName,
           FAILURE_INJECTION_TABLE: failureLambdaTable.tableName,

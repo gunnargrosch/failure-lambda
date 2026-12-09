@@ -2,7 +2,7 @@ service: failureLambdaExample
 frameworkVersion: ">=1.34.0 <2.0.0"
 provider:
   name: aws
-  runtime: nodejs14.x
+  runtime: nodejs22.x
   memorySize: 128
   iamRoleStatements:
     - Effect: Allow
