@@ -1,0 +1,5 @@
+# Read by Trivy from the scanned directory, so it applies to the CVE scans of the reusable workflow.
+# The examples aren't part of the published package.
+scan:
+  skip-dirs:
+    - example
